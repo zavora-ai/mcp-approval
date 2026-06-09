@@ -1,0 +1,130 @@
+server_id = "mcp_approval"
+display_name = "Approval Workflows"
+version = "1.0.0"
+domain = "governance"
+sdk_version = "0.1.0"
+risk_level = "high"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "list_workflows"
+description = "List workflow templates, optionally by domain"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_workflow"
+description = "Get a workflow template's stage definitions"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "create_workflow"
+description = "Create a custom workflow template (ordered stages with rules and approvers)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "create_request"
+description = "Create an approval request bound to a workflow (optionally submit immediately)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_request"
+description = "Get an approval request's full detail including stages, votes, and audit trail"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "search_requests"
+description = "Search/filter approval requests by text, domain, type, status, or approver"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "submit_request"
+description = "Submit a draft request for review (activates the first stage)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "decide"
+description = "Record an approver's decision on the active stage and evaluate the stage rule"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "my_queue"
+description = "List requests awaiting a given approver's decision"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "cancel_request"
+description = "Cancel/withdraw a request with a reason"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "escalate"
+description = "Reassign the active stage to new approvers (escalation)"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "delegate"
+description = "Delegate approval authority from one approver to another for a request"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "add_comment"
+description = "Add a comment to the request thread"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "add_attachment"
+description = "Attach a document/evidence reference (by URI) to a request"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_audit_trail"
+description = "Get the immutable audit trail for a request"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "request_status"
+description = "Concise status of a request: workflow position and what's outstanding"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "intake_and_route"
+description = "Create and submit a request in one step, auto-selecting the default workflow"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
