@@ -1,5 +1,13 @@
 # Approval MCP Server
 
+Requires Rust 1.94.1 and rmcp 3.1.2. The server supports legacy initialization
+and stateless 2026-07-28 discovery. Intake/routing, decisions, and escalations
+may materialize SEP-2663 task handles for capable clients, with cancellation,
+polling, a 24-hour retention TTL, and a 500 ms suggested poll interval. The
+approval request itself remains the authoritative workflow record. The current
+MCP task store is process-local and is not restart/cross-replica durable. Tool
+discovery responses carry a one-hour public cache TTL.
+
 [![Crates.io](https://img.shields.io/crates/v/mcp-approval.svg)](https://crates.io/crates/mcp-approval)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![ADK-Rust Enterprise](https://img.shields.io/badge/ADK--Rust-Enterprise-purple.svg)](https://enterprise.adk-rust.com)
@@ -181,4 +189,4 @@ This server implements the [ADK MCP SDK](https://crates.io/crates/adk-mcp-sdk) c
 
 ## rmcp and MCP compatibility
 
-This server is built with [`rmcp` 3.1.2](https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.1.2) and requires Rust 1.88 or newer. The rmcp 3 rollout retains legacy MCP initialization compatibility and targets MCP protocol revisions `2025-11-25` and `2026-07-28`.
+This server is built with [`rmcp` 3.1.2](https://github.com/modelcontextprotocol/rust-sdk/releases/tag/rmcp-v3.1.2) and requires Rust 1.94.1 or newer. The rmcp 3 rollout retains legacy MCP initialization compatibility and targets MCP protocol revisions `2025-11-25` and `2026-07-28`.
