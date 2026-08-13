@@ -2,6 +2,7 @@
 name = "mcp-approval"
 version = "1.0.0"
 edition = "2024"
+rust-version = "1.94.1"
 authors = ["James Karanja <james.karanja@zavora.ai>"]
 description = "Approval MCP Server — multi-stage approval workflows for legal and media-content agents: configurable workflow templates, stage rules (all-of/any-of/quorum), decisions, delegation, escalation, SLA clocks, and an immutable audit trail"
 license = "Apache-2.0"
@@ -25,3 +26,6 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 async-trait = "0.1"
 
 [workspace]
+
+[dev-dependencies]
+rmcp = { version = "3.1.2", features = ["client", "transport-io"] }
